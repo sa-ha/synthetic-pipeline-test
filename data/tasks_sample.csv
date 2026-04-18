@@ -1,0 +1,5 @@
+id,name,priority,status,task_type
+T001,README更新,50,pending,text_gen
+T002,CSV変換,80,pending,pipeline
+T003,設計書レビュー,60,pending,doc_process
+T004,関数追加,70,pending,dev
