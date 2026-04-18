@@ -1,0 +1,25 @@
+[
+  {
+    "name": "add_task",
+    "args": [
+      "queue",
+      "task"
+    ],
+    "return_annotation": "list"
+  },
+  {
+    "name": "remove_task",
+    "args": [
+      "queue",
+      "task_id"
+    ],
+    "return_annotation": "list"
+  },
+  {
+    "name": "get_next",
+    "args": [
+      "queue"
+    ],
+    "return_annotation": null
+  }
+]

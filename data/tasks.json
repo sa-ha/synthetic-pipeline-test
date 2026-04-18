@@ -1,0 +1,30 @@
+[
+  {
+    "id": "T001",
+    "name": "README更新",
+    "priority": 50,
+    "status": "pending",
+    "task_type": "text_gen"
+  },
+  {
+    "id": "T002",
+    "name": "CSV変換",
+    "priority": 80,
+    "status": "pending",
+    "task_type": "pipeline"
+  },
+  {
+    "id": "T003",
+    "name": "設計書レビュー",
+    "priority": 60,
+    "status": "pending",
+    "task_type": "doc_process"
+  },
+  {
+    "id": "T004",
+    "name": "関数追加",
+    "priority": 70,
+    "status": "pending",
+    "task_type": "dev"
+  }
+]
