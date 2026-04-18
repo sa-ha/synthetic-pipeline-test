@@ -2,7 +2,7 @@ import sys
 import os
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
-from src.scheduler import add_task, remove_task, get_next
+from src.scheduler import add_task, remove_task, get_next, validate_task
 
 
 def test_add_task():
@@ -35,3 +35,13 @@ def test_get_next_returns_highest_priority():
 
 def test_get_next_empty_queue():
     assert get_next([]) is None
+
+
+def test_validate_task_valid():
+    task = {"id": "T001", "name": "task", "priority": 50}
+    assert validate_task(task) is True
+
+
+def test_validate_task_invalid():
+    task = {"id": "", "name": "task", "priority": 50}
+    assert validate_task(task) is False
