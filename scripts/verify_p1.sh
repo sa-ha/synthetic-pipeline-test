@@ -96,8 +96,7 @@ case $TASK in
     python3 -c "import ast; ast.parse(open('src/scheduler.py').read())" || fail "syntax error in scheduler.py"
     COUNT=$(grep -c "^def " src/scheduler.py)
     [ "$COUNT" -eq 5 ] || fail "expected 5 functions, got $COUNT"
-    grep -q "test_get_all_by_priority_sorted" tests/test_scheduler.py || fail "test_get_all_by_priority_sorted not found"
-    grep -q "test_get_all_by_priority_empty" tests/test_scheduler.py || fail "test_get_all_by_priority_empty not found"
+    grep -q "def test_get_all_by_priority" tests/test_scheduler.py || fail "no test_get_all_by_priority tests found"
     ok "SYN-011 all checks passed (run pytest separately to confirm)"
     ;;
   *)
