@@ -91,8 +91,17 @@ case $TASK in
     grep -q "Returns:" src/scheduler.py || fail "missing Returns: section"
     ok "SYN-010 P1 checks passed (run pytest separately to confirm no regression)"
     ;;
+  SYN-011)
+    grep -q "def get_all_by_priority" src/scheduler.py || fail "get_all_by_priority not found"
+    python3 -c "import ast; ast.parse(open('src/scheduler.py').read())" || fail "syntax error in scheduler.py"
+    COUNT=$(grep -c "^def " src/scheduler.py)
+    [ "$COUNT" -eq 5 ] || fail "expected 5 functions, got $COUNT"
+    grep -q "test_get_all_by_priority_sorted" tests/test_scheduler.py || fail "test_get_all_by_priority_sorted not found"
+    grep -q "test_get_all_by_priority_empty" tests/test_scheduler.py || fail "test_get_all_by_priority_empty not found"
+    ok "SYN-011 all checks passed (run pytest separately to confirm)"
+    ;;
   *)
-    echo "Usage: $0 <SYN-001..SYN-010>"
+    echo "Usage: $0 <SYN-001..SYN-011>"
     exit 1
     ;;
 esac
