@@ -39,6 +39,10 @@ def get_next(queue: list):
     return sorted(queue, key=lambda t: t["priority"], reverse=True)[0]
 
 
+def get_all_by_priority(queue: list) -> list:
+    return sorted(queue, key=lambda t: t["priority"], reverse=True)
+
+
 def validate_task(task: dict) -> bool:
     if not all(k in task for k in ("id", "name", "priority")):
         return False
